@@ -4,6 +4,7 @@ import Container from '@/components/layout/Container'
 import { buildMetadata } from '@/lib/seo'
 
 const THESIS_URL = 'https://ux-ai-thesis-doropoulou.vercel.app/'
+const GITHUB_URL = 'https://github.com/VassoD'
 
 export const metadata: Metadata = buildMetadata({
   title: 'About',
@@ -139,7 +140,16 @@ export default function AboutPage() {
               >
                 LinkedIn
               </a>
-              . I read everything.
+              . I read everything. My code is on{' '}
+              <a
+                href={GITHUB_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-[var(--color-accent)] underline underline-offset-2 decoration-[var(--color-accent-muted)] hover:decoration-[var(--color-accent)] transition-colors"
+              >
+                GitHub
+              </a>
+              .
             </p>
           </div>
         </article>
