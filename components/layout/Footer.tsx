@@ -1,6 +1,8 @@
 import Link from 'next/link'
 import Container from './Container'
 
+const GITHUB_URL = 'https://github.com/VassoD'
+
 export default function Footer() {
   const year = new Date().getFullYear()
 
@@ -42,6 +44,14 @@ export default function Footer() {
             >
               Bio
             </Link>
+            <a
+              href={GITHUB_URL}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-sm text-[var(--color-ink-faint)] transition-colors hover:text-[var(--color-ink)]"
+            >
+              GitHub
+            </a>
             <Link
               href="/rss.xml"
               className="text-sm text-[var(--color-ink-faint)] transition-colors hover:text-[var(--color-accent)]"
