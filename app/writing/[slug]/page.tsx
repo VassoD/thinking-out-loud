@@ -12,7 +12,7 @@ import SubscribeForm from '@/components/post/SubscribeForm'
 import Container from '@/components/layout/Container'
 
 interface PostPageProps {
-  params: { slug: string }
+  params: Promise<{ slug: string }>
 }
 
 export async function generateStaticParams(): Promise<{ slug: string }[]> {
@@ -21,7 +21,7 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 }
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
-  const post = getPostBySlug(params.slug)
+  const post = getPostBySlug((await params).slug)
   if (!post) return {}
 
   return buildMetadata({
@@ -34,7 +34,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 }
 
 export default async function PostPage({ params }: PostPageProps) {
-  const post = getPostBySlug(params.slug)
+  const post = getPostBySlug((await params).slug)
   if (!post) notFound()
 
   const { content } = await compileMdxContent({

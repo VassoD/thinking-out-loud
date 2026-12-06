@@ -20,7 +20,7 @@ const SLUG_TO_CATEGORY: Record<string, Category> = {
 const VALID_SLUGS = Object.keys(SLUG_TO_CATEGORY)
 
 interface CategoryPageProps {
-  params: { category: string }
+  params: Promise<{ category: string }>
 }
 
 export function generateStaticParams(): { category: string }[] {
@@ -28,18 +28,20 @@ export function generateStaticParams(): { category: string }[] {
 }
 
 export async function generateMetadata({ params }: CategoryPageProps): Promise<Metadata> {
-  const category = SLUG_TO_CATEGORY[params.category]
+  const { category: slug } = await params
+  const category = SLUG_TO_CATEGORY[slug]
   if (!category) return {}
 
   return buildMetadata({
     title: category,
     description: `Writing about ${category.toLowerCase()}: engineering, humans, and ideas.`,
-    path: `/${params.category}`,
+    path: `/${slug}`,
   })
 }
 
-export default function CategoryPage({ params }: CategoryPageProps) {
-  const category = SLUG_TO_CATEGORY[params.category]
+export default async function CategoryPage({ params }: CategoryPageProps) {
+  const { category: slug } = await params
+  const category = SLUG_TO_CATEGORY[slug]
   if (!category) notFound()
 
   const posts = getPostsByCategory(category)
