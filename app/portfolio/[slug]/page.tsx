@@ -15,14 +15,16 @@ export function generateStaticParams() {
   return portfolioProjects.map(({ slug }) => ({ slug }))
 }
 
-export function generateMetadata({ params }: { params: { slug: string } }) {
-  const project = portfolioProjects.find(({ slug }) => slug === params.slug)
+export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug: projectSlug } = await params
+  const project = portfolioProjects.find(({ slug }) => slug === projectSlug)
   if (!project) notFound()
   return buildMetadata({ title: project.title, description: project.summary, path: `/portfolio/${project.slug}` })
 }
 
-export default function ProjectPage({ params }: { params: { slug: string } }) {
-  const index = portfolioProjects.findIndex(({ slug }) => slug === params.slug)
+export default async function ProjectPage({ params }: { params: Promise<{ slug: string }> }) {
+  const { slug: projectSlug } = await params
+  const index = portfolioProjects.findIndex(({ slug }) => slug === projectSlug)
   const project = portfolioProjects[index]
   if (!project) notFound()
   const nextProject = portfolioProjects[(index + 1) % portfolioProjects.length]
