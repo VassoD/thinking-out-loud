@@ -118,7 +118,7 @@ export function GateView(): React.ReactElement {
       </div>
       <figcaption className="mt-3 text-center text-sm text-ink-faint">
         Same request, two readers. The name the client chose and the alias don&apos;t count either.
-        <span className="mt-1 block italic">Illustrative example: the order and its field names are invented.</span>
+        <span className="mt-1 block italic">Illustrative example: our system doesn&apos;t handle orders. The names are invented.</span>
       </figcaption>
     </figure>
   )
