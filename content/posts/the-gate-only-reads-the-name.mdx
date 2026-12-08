@@ -1,0 +1,44 @@
+---
+title: "The Gate Only Reads the Name"
+excerpt: "A permission system that checks the door can't check what happens inside the room."
+date: "2026-12-08"
+category: "Engineering"
+tags: ["graphql", "authorization", "architecture"]
+featured: false
+published: true
+---
+
+One mutation saved a whole order. The items, the shipping address, the payment method, the delivery slot, the gift message. One name, six blocks, one door.
+
+Our gate checks the name on the door. Not what you carry through it.
+
+---
+
+Every GraphQL request stops at the gateway first. Before any of our own code runs, the policy parses the document, finds every root field it will execute, and looks each one up in a table: this field needs this permission. One field denied, the whole request is refused.
+
+It reads the name the schema knows, not the one the client picks. An alias changes nothing.
+
+But it never reads the arguments. It cannot tell that a call only changed the shipping address and left the payment method alone. It only sees `updateOrder`, and that name is on the list.
+
+<GateView />
+
+*The gate can enforce what it can see. It cannot enforce what's inside the room.*
+
+---
+
+We could have taught the gate to read further. It would look like this:
+
+```
+updateOrder + shippingAddress  →  order.update.shipping_address
+updateOrder + paymentMethod    →  order.update.payment_method
+```
+
+Simple on paper. In practice the arguments rarely sit in the query. They arrive as variables, nested, sometimes `null` to mean "leave it alone". The gate would have to know the shape of every input and change with it. Two systems, two languages, one contract that breaks silently: add a field, forget the rule, and it walks through unchecked.
+
+Instead: smaller doors. One mutation per block, and codes small enough to match: `order.update.shipping_address`, `order.update.payment_method`. A role that already held `order.update` keeps every door beneath it, because a code covers every code that starts with it.
+
+<SmallerDoors />
+
+The gate stays dumb and legible. The rooms get small enough that "can open this door" and "can do this thing" become the same sentence.
+
+More doors to build. Less to explain at the gate.

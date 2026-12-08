@@ -5,6 +5,8 @@ import { TeamroomDiagram } from './TeamroomDiagram'
 import { KlostiDiagram } from './KlostiDiagram'
 import { KlostiPipeline } from './KlostiPipeline'
 import { KlostiHarness } from './KlostiHarness'
+import { GateView } from './GateView'
+import { SmallerDoors } from './SmallerDoors'
 
 export const mdxComponents: MDXComponents = {
   StepperDemo,
@@ -12,6 +14,8 @@ export const mdxComponents: MDXComponents = {
   KlostiDiagram,
   KlostiPipeline,
   KlostiHarness,
+  GateView,
+  SmallerDoors,
   img: ({ className, alt = '', ...props }) => (
     // eslint-disable-next-line @next/next/no-img-element
     <img
@@ -91,7 +95,7 @@ export const mdxComponents: MDXComponents = {
   pre: ({ className, ...props }) => (
     <pre
       className={cn(
-        'overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-5 my-8 text-sm',
+        'overflow-x-auto rounded-lg border border-[var(--color-border)] bg-[var(--color-surface-elevated)] p-5 my-8 text-sm [&>code]:p-0 [&>code]:bg-transparent',
         className
       )}
       {...props}
