@@ -28,14 +28,12 @@ But it never reads the arguments. It cannot tell that a call only changed the sh
 
 We could have taught the gate to read further: map each input field to a code, keep that map in sync with every schema change. Or checked fields in the resolvers, and had two places deciding who can do what.
 
-Both keep the big door and hide the rules somewhere else. Forget one field and it passes, quietly.
+Both keep the big door and spread the rules somewhere else. Forget one field and it passes, quietly.
 
 Instead: smaller doors. One mutation per block, and codes small enough to match: `order.update.shipping_address`, `order.update.payment_method`. A role that already held `order.update` keeps every door beneath it, because a code covers every code that starts with it.
 
 A new door missing from the table stays shut. A mistake you can see.
 
 <SmallerDoors />
-
-The gate stays dumb and legible. The rooms get small enough that "can open this door" and "can do this thing" become the same sentence.
 
 More doors to build. Less to explain at the gate.
