@@ -22,7 +22,7 @@ export async function generateStaticParams(): Promise<{ slug: string }[]> {
 
 export async function generateMetadata({ params }: PostPageProps): Promise<Metadata> {
   const post = getPostBySlug((await params).slug)
-  if (!post) return {}
+  if (!post?.published) return {}
 
   return buildMetadata({
     title: post.title,
@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: PostPageProps): Promise<Metad
 
 export default async function PostPage({ params }: PostPageProps) {
   const post = getPostBySlug((await params).slug)
-  if (!post) notFound()
+  if (!post?.published) notFound()
 
   const { content } = await compileMdxContent({
     source: post.content,
