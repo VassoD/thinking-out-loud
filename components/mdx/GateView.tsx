@@ -21,7 +21,6 @@ const REQUEST_LINES: RequestLine[] = [
   { text: 'paymentMethod: { … }', indent: 3, isArgument: true },
   { text: 'deliverySlot: { … }', indent: 3, isArgument: true },
   { text: 'giftMessage: "…"', indent: 3, isArgument: true },
-  { text: 'invoiceRecipient: { … }', indent: 3, isArgument: true },
   { text: '}', indent: 2, isArgument: true },
   { text: ') { id }', indent: 1, isArgument: false },
   { text: '}', indent: 0, isArgument: false },

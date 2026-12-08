@@ -24,7 +24,6 @@ const SMALL_DOORS: Door[] = [
   { mutation: 'updateOrderPaymentMethod', code: 'order.update.payment_method', label: 'Payment method' },
   { mutation: 'updateOrderDeliverySlot', code: 'order.update.delivery_slot', label: 'Delivery slot' },
   { mutation: 'updateOrderGiftMessage', code: 'order.update.gift_message', label: 'Gift message' },
-  { mutation: 'updateOrderInvoiceRecipient', code: 'billing.update_recipient', label: 'Invoice recipient' },
 ]
 
 const ROLES: Role[] = [
@@ -33,7 +32,7 @@ const ROLES: Role[] = [
     label: 'Whole order',
     grants: ['order.update'],
     summary:
-      'One code opens every door that starts with its name, so roles that held order.update before the split lost nothing. The invoice recipient belongs to billing: its code starts elsewhere, so it stays shut.',
+      'One code opens every door that starts with its name, so roles that held order.update before the split lost nothing.',
   },
   {
     id: 'delivery',
